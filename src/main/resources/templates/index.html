@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- AI-Generated Code - 2025-03-27 - Claude -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${cafeName} + ' — Menu'">CatchUP Coffee — Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/menu.css}"/>
+</head>
+<body>
+<header class="hero">
+    <div class="hero__inner">
+        <p class="hero__tag">Est. Your Neighborhood</p>
+        <h1 class="hero__title" th:text="${cafeName}">CatchUP Coffee</h1>
+        <p class="hero__lead">Hot pours, cold brews, and dessert-in-a-cup—each drink with a note on taste and a sip of history.</p>
+        <nav class="hero__nav">
+            <a href="#hot">Hot</a>
+            <a href="#cold">Cold</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="hot" class="section section--hot">
+        <div class="section__head">
+            <h2>Hot Coffees</h2>
+            <p>Classic espresso bar favorites—steam, crema, and comfort in every cup.</p>
+        </div>
+        <div th:each="sec : ${hotSections}" class="subsection">
+            <div class="subsection__banner" th:style="|background-image: linear-gradient(120deg, rgba(45,28,18,0.92), rgba(90,55,35,0.75)), url('${sec.categoryImageUrl}')|">
+                <span class="subsection__emoji" th:text="${sec.emoji}">☕</span>
+                <h3 th:text="${sec.title}">Hot Coffees</h3>
+            </div>
+            <div class="cards">
+                <article class="card" th:each="item : ${sec.items}">
+                    <div class="card__image-wrap">
+                        <img th:src="@{${item.imageUrl}}" th:alt="${item.name}" loading="lazy" width="400" height="260"/>
+                    </div>
+                    <div class="card__body">
+                        <h4 th:text="${item.name}">Drink</h4>
+                        <p class="card__label">Taste</p>
+                        <p class="card__text" th:text="${item.tasteDescription}"></p>
+                        <p class="card__label">History</p>
+                        <p class="card__text card__text--muted" th:text="${item.historyDescription}"></p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="cold" class="section section--cold">
+        <div class="section__head">
+            <h2>Cold Coffees</h2>
+            <p>Iced classics, chocolate layers, flavors, desserts, and blended treats.</p>
+        </div>
+        <div th:each="sec : ${coldSections}" class="subsection">
+            <div class="subsection__banner subsection__banner--cold" th:style="|background-image: linear-gradient(120deg, rgba(18,42,58,0.92), rgba(35,75,95,0.78)), url('${sec.categoryImageUrl}')|">
+                <span class="subsection__emoji" th:text="${sec.emoji}">🧊</span>
+                <h3 th:text="${sec.title}">Classic Cold</h3>
+            </div>
+            <div class="cards">
+                <article class="card" th:each="item : ${sec.items}">
+                    <div class="card__image-wrap">
+                        <img th:src="@{${item.imageUrl}}" th:alt="${item.name}" loading="lazy" width="400" height="260"/>
+                    </div>
+                    <div class="card__body">
+                        <h4 th:text="${item.name}">Drink</h4>
+                        <p class="card__label">Taste</p>
+                        <p class="card__text" th:text="${item.tasteDescription}"></p>
+                        <p class="card__label">History</p>
+                        <p class="card__text card__text--muted" th:text="${item.historyDescription}"></p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p><span th:text="${cafeName}">CatchUP Coffee</span> — See you for a catch-up.</p>
+</footer>
+</body>
+</html>
